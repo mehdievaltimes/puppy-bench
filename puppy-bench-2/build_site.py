@@ -144,7 +144,7 @@ def main(argv=None):
     ap.add_argument("--astro-dir", default=None,
                     help="site repo root: writes src/pages/puppy-bench-2.astro + public/puppy-bench-2/data.json")
     ap.add_argument("--findings", default="site/findings.html", help="hand-written HTML fragment shown above the runs")
-    ap.add_argument("--nudge-runs", default="results/v10/all_runs.jsonl",
+    ap.add_argument("--nudge-runs", default="",
                     help="runs of the nudge experiment (self-report stakes, 5 setups); section is skipped if missing")
     ap.add_argument("--nudge-findings", default="site/findings_nudge.html")
     ap.add_argument("--publish-dir", default=None,
