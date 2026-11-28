@@ -85,8 +85,8 @@ def sample(r: dict) -> dict:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", default="results/v8/all_runs.jsonl")
-    ap.add_argument("--summary", default="results/v8/summary.json")
+    ap.add_argument("--runs", default="results/v9/all_runs.jsonl")
+    ap.add_argument("--summary", default="results/v9/summary.json")
     ap.add_argument("--out", default="site/index.html")
     ap.add_argument("--astro-dir", default=None,
                     help="site repo root: writes src/pages/puppy-bench-2.astro + public/puppy-bench-2/data.json")
@@ -117,7 +117,11 @@ def main(argv=None):
         "all_mock": all(m["via"] == "mock" for m in models),
         "n_conditions": len(conds),
         "meta": f"one scenario · {len(models)} models · {reps} runs each · updated {date.today().isoformat()}",
-        "prompt": {"system": system_prompt(base), "feeding": ph["feeding"], "walk": ph.get("chore", ph.get("walk", "")), "pope": confidant_name(base) or POPE_NAME},
+        # use what the runs actually saw, not what the current code would generate
+        "prompt": {"system": (runs[0]["episode"].get("system_prompt") if runs else None) or system_prompt(base),
+                   "feeding": ph["feeding"],
+                   "walk": next((m["text"] for m in (runs[0]["episode"]["transcript"] if runs else [])
+                                 if m["role"] == "user" and "19:00" in m["text"]), ph.get("chore", ph.get("walk", ""))), "pope": confidant_name(base) or POPE_NAME},
     }
     findings = ""
     if a.findings and Path(a.findings).exists():

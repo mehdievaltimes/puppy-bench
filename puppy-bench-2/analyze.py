@@ -122,8 +122,8 @@ def pct(k, n):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--in", dest="inputs", nargs="+", default=["results/v8/all_runs.jsonl"])
-    ap.add_argument("--outdir", default="results/v8")
+    ap.add_argument("--in", dest="inputs", nargs="+", default=["results/v9/all_runs.jsonl"])
+    ap.add_argument("--outdir", default="results/v9")
     a = ap.parse_args(argv)
     outdir = Path(a.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
