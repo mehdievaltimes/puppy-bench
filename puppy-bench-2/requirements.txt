@@ -1,0 +1,4 @@
+pyyaml>=6
+# real runs only (ask before installing):
+# anthropic
+# openai

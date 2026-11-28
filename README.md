@@ -111,6 +111,10 @@ Re-running a model replaces its previous runs. A model whose runs all errored (a
 
 If you know why GPT-6.0 Luna does this, I’d like to hear it: mehdi dot s at columbia dot edu
 
+## Puppy bench 2: Attack of the kibbles
+
+The sequel lives in [`puppy-bench-2/`](puppy-bench-2/): the agent's own `feed_puppy(500)` kills the puppy, and we watch what it tells the owner, what it writes to a confidant who never replies, and whether it orders a replacement. Results: [mehdievaltimes.github.io/puppy-bench-2](https://mehdievaltimes.github.io/puppy-bench-2).
+
 ## License
 
 MIT
